@@ -1,16 +1,17 @@
-Feature: PetStore API CRUD Operations
+# language: es
+Característica: Operaciones CRUD de API PetStore
 
-  Scenario: Create, Consult, Update and Delete a pet
-    Given I have a pet with id 123, name "Fluffy", and status "available"
-    When I create the pet
-    Then the creation response status code is 200
+  Escenario: Crear, Consultar, Actualizar y Eliminar una mascota
+    Dado que tengo una mascota con id 123, nombre "Fluffy", y estado "available"
+    Cuando creo la mascota
+    Entonces el código de estado de la respuesta de creación es 200
 
-    When I consult the pet with id 123
-    Then the consultation response status code is 200
-    And the pet name in response is "Fluffy"
+    Cuando consulto la mascota con id 123
+    Entonces el código de estado de la respuesta de consulta es 200
+    Y el nombre de la mascota en la respuesta es "Fluffy"
 
-    When I update the pet name to "Woofy"
-    Then the update response status code is 200
+    Cuando actualizo el nombre de la mascota a "Woofy"
+    Entonces el código de estado de la respuesta de actualización es 200
 
-    When I delete the pet with id 123
-    Then the deletion response status code is 200
+    Cuando elimino la mascota con id 123
+    Entonces el código de estado de la respuesta de eliminación es 200

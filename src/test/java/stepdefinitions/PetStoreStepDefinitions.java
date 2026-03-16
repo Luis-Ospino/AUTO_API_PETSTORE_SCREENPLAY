@@ -2,9 +2,9 @@ package stepdefinitions;
 
 import io.cucumber.java.Before;
 import io.cucumber.java.After;
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.When;
-import io.cucumber.java.en.Then;
+import io.cucumber.java.es.Dado;
+import io.cucumber.java.es.Cuando;
+import io.cucumber.java.es.Entonces;
 import io.restassured.RestAssured;
 import models.PetModel;
 import net.serenitybdd.screenplay.Actor;
@@ -36,7 +36,7 @@ public class PetStoreStepDefinitions {
         petModel = null;
     }
 
-    @Given("I have a pet with id {long}, name {string}, and status {string}")
+    @Dado("que tengo una mascota con id {long}, nombre {string}, y estado {string}")
     public void preparePetData(Long petId, String petName, String petStatus) {
         petModel = new PetModel();
         petModel.setId(petId);
@@ -44,12 +44,12 @@ public class PetStoreStepDefinitions {
         petModel.setStatus(petStatus);
     }
 
-    @When("I create the pet")
+    @Cuando("creo la mascota")
     public void createNewPet() {
         actor.attemptsTo(CreatePet.withPetData(petModel));
     }
 
-    @Then("the creation response status code is {int}")
+    @Entonces("el código de estado de la respuesta de creación es {int}")
     public void verifyCreationStatusCode(Integer expectedStatusCode) {
         assertThat(
             LastResponseCode.statusCode().answeredBy(actor),
@@ -57,12 +57,12 @@ public class PetStoreStepDefinitions {
         );
     }
 
-    @When("I consult the pet with id {long}")
+    @Cuando("consulto la mascota con id {long}")
     public void retrievePetById(Long petId) {
         actor.attemptsTo(ConsultPet.withId(petId));
     }
 
-    @Then("the consultation response status code is {int}")
+    @Entonces("el código de estado de la respuesta de consulta es {int}")
     public void verifyConsultationStatusCode(Integer expectedStatusCode) {
         assertThat(
             LastResponseCode.statusCode().answeredBy(actor),
@@ -70,7 +70,7 @@ public class PetStoreStepDefinitions {
         );
     }
 
-    @Then("the pet name in response is {string}")
+    @Entonces("el nombre de la mascota en la respuesta es {string}")
     public void verifyPetNameInResponse(String expectedName) {
         assertThat(
             PetNameResponse.petName().answeredBy(actor),
@@ -78,13 +78,13 @@ public class PetStoreStepDefinitions {
         );
     }
 
-    @When("I update the pet name to {string}")
+    @Cuando("actualizo el nombre de la mascota a {string}")
     public void updatePetName(String newName) {
         petModel.setName(newName);
         actor.attemptsTo(UpdatePet.withPetData(petModel));
     }
 
-    @Then("the update response status code is {int}")
+    @Entonces("el código de estado de la respuesta de actualización es {int}")
     public void verifyUpdateStatusCode(Integer expectedStatusCode) {
         assertThat(
             LastResponseCode.statusCode().answeredBy(actor),
@@ -92,12 +92,12 @@ public class PetStoreStepDefinitions {
         );
     }
 
-    @When("I delete the pet with id {long}")
+    @Cuando("elimino la mascota con id {long}")
     public void deletePetById(Long petId) {
         actor.attemptsTo(DeletePet.withId(petId));
     }
 
-    @Then("the deletion response status code is {int}")
+    @Entonces("el código de estado de la respuesta de eliminación es {int}")
     public void verifyDeletionStatusCode(Integer expectedStatusCode) {
         assertThat(
             LastResponseCode.statusCode().answeredBy(actor),
