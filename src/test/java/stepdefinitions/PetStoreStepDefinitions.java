@@ -5,9 +5,9 @@ import io.cucumber.java.After;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
+import io.restassured.RestAssured;
 import models.PetModel;
 import net.serenitybdd.screenplay.Actor;
-import net.serenitybdd.screenplay.rest.abilities.CallAnApi;
 import questions.LastResponseCode;
 import questions.PetNameResponse;
 import tasks.CreatePet;
@@ -15,9 +15,8 @@ import tasks.ConsultPet;
 import tasks.UpdatePet;
 import tasks.DeletePet;
 
-import static net.serenitybdd.screenplay.GivenWhenThen.seesTheAnswer;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.notNullValue;
 
 public class PetStoreStepDefinitions {
     private static final String PETSTORE_BASE_URL = "https://petstore.swagger.io/v2";
@@ -27,8 +26,8 @@ public class PetStoreStepDefinitions {
 
     @Before
     public void setUp() {
-        actor = Actor.named("User")
-            .whoCan(CallAnApi.at(PETSTORE_BASE_URL));
+        RestAssured.baseURI = PETSTORE_BASE_URL;
+        actor = Actor.named("User");
     }
 
     @After
@@ -52,10 +51,10 @@ public class PetStoreStepDefinitions {
 
     @Then("the creation response status code is {int}")
     public void verifyCreationStatusCode(Integer expectedStatusCode) {
-        actor.should(seesTheAnswer(
-            LastResponseCode.statusCode(),
+        assertThat(
+            LastResponseCode.statusCode().answeredBy(actor),
             equalTo(expectedStatusCode)
-        ));
+        );
     }
 
     @When("I consult the pet with id {long}")
@@ -65,18 +64,18 @@ public class PetStoreStepDefinitions {
 
     @Then("the consultation response status code is {int}")
     public void verifyConsultationStatusCode(Integer expectedStatusCode) {
-        actor.should(seesTheAnswer(
-            LastResponseCode.statusCode(),
+        assertThat(
+            LastResponseCode.statusCode().answeredBy(actor),
             equalTo(expectedStatusCode)
-        ));
+        );
     }
 
     @Then("the pet name in response is {string}")
     public void verifyPetNameInResponse(String expectedName) {
-        actor.should(seesTheAnswer(
-            PetNameResponse.petName(),
+        assertThat(
+            PetNameResponse.petName().answeredBy(actor),
             equalTo(expectedName)
-        ));
+        );
     }
 
     @When("I update the pet name to {string}")
@@ -87,10 +86,10 @@ public class PetStoreStepDefinitions {
 
     @Then("the update response status code is {int}")
     public void verifyUpdateStatusCode(Integer expectedStatusCode) {
-        actor.should(seesTheAnswer(
-            LastResponseCode.statusCode(),
+        assertThat(
+            LastResponseCode.statusCode().answeredBy(actor),
             equalTo(expectedStatusCode)
-        ));
+        );
     }
 
     @When("I delete the pet with id {long}")
@@ -100,9 +99,9 @@ public class PetStoreStepDefinitions {
 
     @Then("the deletion response status code is {int}")
     public void verifyDeletionStatusCode(Integer expectedStatusCode) {
-        actor.should(seesTheAnswer(
-            LastResponseCode.statusCode(),
+        assertThat(
+            LastResponseCode.statusCode().answeredBy(actor),
             equalTo(expectedStatusCode)
-        ));
+        );
     }
 }

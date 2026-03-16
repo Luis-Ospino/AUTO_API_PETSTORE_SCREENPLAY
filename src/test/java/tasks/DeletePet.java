@@ -1,8 +1,9 @@
 package tasks;
 
+import io.restassured.RestAssured;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
-import net.serenitybdd.screenplay.rest.interactions.Rest;
+import utils.ResponseHolder;
 
 public class DeletePet implements Task {
     private final Long petId;
@@ -13,10 +14,10 @@ public class DeletePet implements Task {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-        actor.attemptsTo(
-            Rest.delete("/pet/{petId}")
-                .with(request -> request.pathParam("petId", petId))
-        );
+        var response = RestAssured.given()
+            .pathParam("petId", petId)
+            .delete("/pet/{petId}");
+        ResponseHolder.setLastResponse(response);
     }
 
     public static DeletePet withId(Long petId) {

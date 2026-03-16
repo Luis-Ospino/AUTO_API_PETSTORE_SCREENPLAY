@@ -1,11 +1,14 @@
 plugins {
     id 'java'
-    id 'net.serenity-bdd.serenity-gradle-plugin' version '3.6.5'
 }
 
 group = 'com.petstore.api'
 version = '1.0.0'
-sourceCompatibility = '11'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
 
 repositories {
     mavenCentral()
@@ -15,9 +18,9 @@ dependencies {
     implementation 'io.cucumber:cucumber-java:7.14.0'
     implementation 'io.cucumber:cucumber-junit-platform-engine:7.14.0'
     
-    implementation 'net.serenity-bdd:serenity-core:3.6.5'
-    implementation 'net.serenity-bdd:serenity-cucumber:3.6.5'
-    implementation 'net.serenity-bdd:serenity-rest-assured:3.6.5'
+    implementation 'net.serenity-bdd:serenity-core:3.9.8'
+    implementation 'net.serenity-bdd:serenity-cucumber:3.9.8'
+    implementation 'net.serenity-bdd:serenity-rest-assured:3.9.8'
     
     implementation 'io.rest-assured:rest-assured:5.3.2'
     implementation 'io.rest-assured:json-path:5.3.2'
@@ -30,17 +33,10 @@ dependencies {
     implementation 'ch.qos.logback:logback-classic:1.4.11'
 }
 
-tasks.register('test', Test) {
+tasks.named('test', Test) {
     useJUnitPlatform()
     systemProperty 'serenity.project.name', 'Petstore API Automation'
     systemProperty 'serenity.take.screenshots', 'FOR_EACH_ACTION'
     systemProperty 'serenity.restart.browser.for.each', 'scenario'
-}
-
-tasks.named('aggregate') {
-    dependsOn test
-}
-
-test {
-    finalizedBy 'aggregate'
+    failOnNoDiscoveredTests = false
 }

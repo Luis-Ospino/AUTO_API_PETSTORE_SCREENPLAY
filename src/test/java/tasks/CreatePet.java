@@ -1,10 +1,11 @@
 package tasks;
 
+import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import models.PetModel;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
-import net.serenitybdd.screenplay.rest.interactions.Rest;
+import utils.ResponseHolder;
 
 public class CreatePet implements Task {
     private final PetModel petModel;
@@ -15,12 +16,11 @@ public class CreatePet implements Task {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-        actor.attemptsTo(
-            Rest.post("/pet")
-                .with(request -> request
-                    .contentType(ContentType.JSON)
-                    .body(petModel))
-        );
+        var response = RestAssured.given()
+            .contentType(ContentType.JSON)
+            .body(petModel)
+            .post("/pet");
+        ResponseHolder.setLastResponse(response);
     }
 
     public static CreatePet withPetData(PetModel petModel) {
